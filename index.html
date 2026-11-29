@@ -7,7 +7,7 @@
   <title>Côté Terrain</title>
   <meta name="description" content="Côté Terrain : l'appli gratuite des entraîneurs de volley. Fiches d'exercices, séances, mode direct au gymnase, rotations 5-1 et suivi de match. Sans compte, sans publicité.">
   <link rel="icon" href="img/favicon.png">
-  <link rel="stylesheet" href="style.css?v=20261129">
+  <link rel="stylesheet" href="style.css?v=20261129b">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
 <section class="ouverture">
   <div class="large">
     <div>
-      <a class="annonce" href="#competitions">🏆 Nouveau : version 1.10.17, organisez La Sportive et vos tournois de club →</a>
+      <a class="annonce" href="#competitions">🏆 Nouveau : version 1.10.18, La Sportive sur les feuilles du comité et les meilleurs 3es en tournoi →</a>
       <h1>Vos fiches de volley, <span>du papier au gymnase.</span></h1>
       <p class="chapo">Préparez vos exercices à la maison, dessinez le terrain au doigt, puis menez la séance avec le chrono en main.</p>
       <div class="boutons">
@@ -153,8 +153,9 @@
           <h3>La Sportive et les tournois de club</h3>
           <p>Le bouton Compétitions prépare une journée pour plusieurs équipes, l'imprime en un clic et suit les scores au bord du terrain.</p>
           <ul>
-            <li><b>La Sportive</b> : les poules du comité en 2x2 ou 1x1, l'ordre des matchs et les arbitres, puis les feuilles de poule et de match imprimées comme celles du comité. Le classement se calcule avec les scores.</li>
+            <li><b>La Sportive</b> : les poules du comité en 2x2 ou 1x1, avec l'ordre des matchs et les arbitres des feuilles du comité (poules à 5 et à 6 ; à 3 ou 4 équipes, on garde la feuille à 5). Les feuilles de poule et les cases de match s'impriment comme celles du comité, vierges ou pré-remplies avec le terrain. Le classement se calcule avec les scores.</li>
             <li><b>Les tournois</b> : nombre d'équipes et de terrains, 2x2 à 6x6, mixte ou non, points en poules et en phases finales. L'appli fait les poules et les horaires, puis le tableau haut et la consolante, qui se remplissent au fil des scores.</li>
+            <li><b>Les meilleurs 3es</b> : vous choisissez combien sont repêchés pour le tableau haut, et qui va en consolante. Ils sont comparés par des moyennes, car les poules n'ont pas toujours le même nombre de matchs : % de victoires, puis quotient points marqués ÷ points encaissés.</li>
             <li>Tout s'imprime : équipes, planning de la journée, feuilles, classements et tableaux.</li>
           </ul>
         </div>
@@ -292,55 +293,49 @@
   <div class="large">
     <div class="bandeau">
       <h2>Télécharger</h2>
-      <p>Version actuelle : 1.10.17. La même appli sur ordinateur, sur tablette et sur téléphone.</p>
+      <p>Version actuelle : 1.10.18. La même appli sur ordinateur, sur tablette et sur téléphone.</p>
     </div>
 
     <div class="plateformes">
       <div class="plateforme">
-        <span class="statut pret">Disponible</span>
+        <!-- Badge « nouvelle version » : animé, il disparaît tout seul 3 semaines après la sortie (data-jusqua) -->
+        <div class="statuts"><span class="statut pret">Disponible</span><span class="badge-maj" data-jusqua="2026-12-20">🎉 Nouvelle version</span></div>
         <h3>Windows 10 et 11</h3>
-        <p class="fiche-technique">Version 1.10.17 · 64 bits · Microsoft Store ou installeur</p>
-        <div class="maj-pc">
-          <span class="maj-tag">🎉 Grosse mise à jour</span>
-          <strong>Version PC 1.10.17</strong>
-          <ul>
-            <li>🏆 <b>Compétitions</b> : La Sportive (poules du comité, feuilles de poule et de match imprimées comme celles du comité, scores et classement).</li>
-            <li>🏆 <b>Tournois de club</b> : équipes, terrains, horaires, points, poules, tableau haut et consolante (8es à finale), planning et tableaux à imprimer.</li>
-            <li>✔ On note <b>les présent(e)s</b> après chaque entraînement : les taux de présence du mois et de la saison se calculent tout seuls.</li>
-            <li>⏸ Animations des schémas : pause, ralenti et pas à pas.</li>
-            <li>⬇ <b>Mises à jour en un clic</b> : l'appli prévient quand une nouvelle version sort, l'installe et se rouvre toute seule.</li>
-          </ul>
-          <p>Vous avez déjà Côté Terrain ? Depuis la 1.10.11, l'appli vous propose la mise à jour toute seule (ou ☰ Menu → Vérifier les mises à jour). Plus ancienne : installez cette version une fois par-dessus, vos fiches sont gardées.</p>
-        </div>
-        <p class="choix-intro">Deux façons de l'installer, au choix :</p>
-        <div class="choix-pc">
-          <div class="choix conseille">
-            <span class="choix-tag">1 · Conseillé</span>
-            <h4>Depuis le Microsoft Store</h4>
-            <ul>
-              <li>Installation en un clic, <b>sans message d'alerte</b> de Windows.</li>
-              <li>Mises à jour <b>automatiques</b>, faites par le Store.</li>
-              <li>Classée PEGI 3. <b>La version 1.10.16 est disponible sur le Store.</b> La version 1.10.17 y arrive après sa validation par Microsoft, en général sous quelques jours.</li>
-            </ul>
+        <p class="fiche-technique">Version 1.10.18 · 64 bits · 3 Mo</p>
+        <script>document.querySelectorAll(".badge-maj[data-jusqua]").forEach(function (b) { if (new Date() > new Date(b.dataset.jusqua + "T23:59:59")) b.remove(); });</script>
+        <!-- Simple : le bouton de l'installeur d'abord, le reste replié (menus <details>, sans script) -->
+        <a class="bouton plein bouton-dl" href="https://github.com/Airkocotier/cote-terrain/releases/download/v1.10.18/CoteTerrain-Setup-1.10.18.exe">⬇ Télécharger pour Windows</a>
+        <p class="dl-sous">CoteTerrain-Setup-1.10.18.exe · vos fiches sont gardées si l'appli est déjà installée</p>
+        <div class="replis">
+          <details>
+            <summary>🛡 Windows affiche un avertissement ?</summary>
+            <p>C'est normal, l'appli est récente. Cliquez sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Ensuite, les mises à jour s'installent en un clic depuis l'appli (ou ☰ Menu → Vérifier les mises à jour). La désinstallation ne supprime jamais vos fiches.</p>
+          </details>
+          <details>
+            <summary>🏬 Autre choix : le Microsoft Store</summary>
+            <p>Sans message d'alerte, et les mises à jour sont faites par le Store. Classée PEGI 3. La version 1.10.16 y est disponible, la 1.10.18 y arrive après sa validation par Microsoft, en général sous quelques jours.</p>
             <!-- Badge officiel fourni par Microsoft (apps.microsoft.com/badge), affiché tel quel et relié à la page de l'appli dans le Store -->
             <div class="badge-store">
               <a href="https://apps.microsoft.com/detail/9NJ1715RSZML?hl=fr-FR&amp;gl=FR"><img src="https://get.microsoft.com/images/fr%20dark.svg" width="200" alt="Télécharger depuis le Microsoft Store"></a>
             </div>
-          </div>
-          <div class="choix">
-            <span class="choix-tag">2 · Sans le Store</span>
-            <h4>Télécharger l'installeur</h4>
-            <p class="fiche-technique">CoteTerrain-Setup-1.10.17.exe · 2,9 Mo · 64 bits · toujours la toute dernière version</p>
+          </details>
+          <details>
+            <summary>✨ Quoi de neuf ?</summary>
+            <ul>
+              <li>🏐 <b>La Sportive</b> sur les feuilles du comité (poules à 5 et à 6, et à 3 ou 4 équipes sur la feuille à 5), cases de match vierges ou pré-remplies avec le terrain.</li>
+              <li>🏆 <b>Tournois</b> : les meilleurs 3es repêchés, le choix de qui va en consolante, le planning et les tableaux à imprimer.</li>
+              <li>✔ Les présent(e)s et les taux de présence, la pause et le ralenti des animations, la mise à jour en un clic.</li>
+            </ul>
+            <p><a href="historique.html">Voir tout l'historique →</a></p>
+          </details>
+          <details>
+            <summary>📋 Installation en 3 étapes</summary>
             <ol>
-              <li>Téléchargez le programme d'installation et ouvrez-le.</li>
+              <li>Ouvrez le fichier téléchargé.</li>
               <li>Choisissez où ranger vos fiches (par défaut : Documents\Côté Terrain).</li>
               <li>Lancez Côté Terrain depuis le menu Démarrer ou le bureau.</li>
             </ol>
-            <div class="boutons">
-              <a class="bouton plein" href="https://github.com/Airkocotier/cote-terrain/releases/download/v1.10.17/CoteTerrain-Setup-1.10.17.exe">Télécharger l'installeur</a>
-            </div>
-            <p class="note">Windows peut afficher « Windows a protégé votre ordinateur », car l'appli est récente. Cliquez sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Ensuite, les mises à jour s'installent en un clic depuis l'appli. La désinstallation (Paramètres &gt; Applications) ne supprime jamais vos fiches.</p>
-          </div>
+          </details>
         </div>
       </div>
 
@@ -417,7 +412,7 @@
       <li>Dricton</li>
       <li>Sophie</li>
     </ul>
-    <p class="merci-note">Merci aussi aux stagiaires de la formation CAVB, qui ont découvert et testé l'appli. Et un merci particulier à Thomas, qui a repéré les soucis du mode direct et des onglets des phases, corrigés dans la version 1.10.11. Merci à Dricton, dont l'idée a donné naissance à l'agenda de la version 1.10.15, et à Nicolas, qui a repéré le souci du passage du terrain entier au demi-terrain, corrigé dans la même version. Et merci encore à Thomas pour deux idées de la version 1.10.16 : le ralenti des animations et le suivi des présences.</p>
+    <p class="merci-note">Merci aussi aux stagiaires de la formation CAVB, qui ont découvert et testé l'appli. Et un merci particulier à Thomas, qui a repéré les soucis du mode direct et des onglets des phases, corrigés dans la version 1.10.11. Merci à Dricton, dont l'idée a donné naissance à l'agenda de la version 1.10.15, et à Nicolas, qui a repéré le souci du passage du terrain entier au demi-terrain, corrigé dans la même version. Et merci encore à Thomas pour deux idées de la version 1.10.16 : le ralenti des animations et le suivi des présences. Enfin, merci à Pilou Pilou, qui a préparé La Sportive et a donné l'idée de l'intégrer à l'appli : c'est le bouton Compétitions des versions 1.10.17 et 1.10.18.</p>
   </div>
 </section>
 
@@ -451,6 +446,6 @@ document.querySelectorAll(".video[data-yt]").forEach(v => {
   });
 });
 </script>
-<script src="noel.js?v=20261129" defer></script>
+<script src="noel.js?v=20261129b" defer></script>
 </body>
 </html>
